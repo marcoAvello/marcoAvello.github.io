@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marco Avello — Full Stack Developer</title>
+<meta name="description" content="Desarrollador Full Stack en Ruby on Rails. Construyo plataformas y las dejo comprobadamente funcionando.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF1F5;
+  --paper-2:#E3E8EE;
+  --ink:#0E141F;
+  --slate:#5A6675;
+  --ruby:#B4132E;
+  --pass:#0F6E5C;
+  --rule:#C8D0DA;
+
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+
+  --wrap:1080px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+a{color:inherit}
+
+/* ---------- nav ---------- */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(238,241,245,.85);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rule);
+}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:var(--mono);font-size:13px;letter-spacing:.06em;font-weight:600}
+.brand .dot{color:var(--ruby)}
+.navlinks{display:flex;gap:26px;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em}
+.navlinks a{text-decoration:none;color:var(--slate);transition:color .15s}
+.navlinks a:hover,.navlinks a:focus-visible{color:var(--ruby)}
+@media(max-width:640px){.navlinks{display:none}}
+
+/* ---------- hero ---------- */
+header{padding:76px 0 60px;border-bottom:1px solid var(--rule)}
+.eyebrow{
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ruby);margin-bottom:20px;
+}
+h1{
+  font-family:var(--display);
+  font-size:clamp(44px,8vw,86px);
+  line-height:.95;font-weight:800;letter-spacing:-.03em;
+  margin-bottom:22px;
+}
+.lede{font-size:clamp(18px,2.2vw,21px);max-width:52ch;color:var(--slate)}
+.lede strong{color:var(--ink);font-weight:600}
+
+/* ---------- signature: test runner ---------- */
+.runner{
+  margin-top:44px;
+  background:var(--ink);
+  border-radius:6px;
+  padding:22px 24px 20px;
+  font-family:var(--mono);
+  font-size:13.5px;
+  line-height:1.9;
+  color:#AAB6C6;
+  overflow-x:auto;
+  box-shadow:0 18px 40px -24px rgba(14,20,31,.55);
+}
+.runner-head{
+  display:flex;align-items:center;gap:8px;
+  padding-bottom:14px;margin-bottom:14px;
+  border-bottom:1px solid #232C3B;
+  font-size:12px;letter-spacing:.05em;color:#6C7B8E;
+}
+.runner-head b{color:#DCE3EC;font-weight:500}
+.spec{opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s}
+.spec.on{opacity:1;transform:none}
+.spec .tick{color:var(--pass);font-weight:600}
+.spec .what{color:#DCE3EC}
+.spec .ms{color:#5B6878;font-size:12px}
+.runner-foot{
+  margin-top:14px;padding-top:14px;border-top:1px solid #232C3B;
+  font-size:12.5px;opacity:0;transition:opacity .4s;
+}
+.runner-foot.on{opacity:1}
+.runner-foot b{color:var(--pass)}
+.cursor{
+  display:inline-block;width:7px;height:15px;background:var(--ruby);
+  vertical-align:-2px;animation:blink 1.1s steps(2) infinite;
+}
+@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+
+/* ---------- sections ---------- */
+section{padding:64px 0;border-bottom:1px solid var(--rule)}
+.sec-label{
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--slate);margin-bottom:8px;
+}
+h2{
+  font-family:var(--display);font-size:clamp(28px,4vw,40px);
+  font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-bottom:34px;
+}
+h3{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.01em}
+
+/* ---------- work ---------- */
+.job{
+  display:grid;grid-template-columns:170px 1fr;gap:32px;
+  padding:26px 0;border-top:1px solid var(--rule);
+}
+.job:first-of-type{border-top:none;padding-top:0}
+.job-when{font-family:var(--mono);font-size:12.5px;color:var(--slate);letter-spacing:.02em;padding-top:5px}
+.job-where{color:var(--ruby);font-family:var(--mono);font-size:13px;margin:3px 0 14px}
+.job ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.job li{position:relative;padding-left:20px;font-size:16px;color:#28313F}
+.job li::before{
+  content:"";position:absolute;left:0;top:10px;
+  width:7px;height:1.5px;background:var(--ruby);
+}
+.job li b{font-weight:600;color:var(--ink)}
+@media(max-width:720px){
+  .job{grid-template-columns:1fr;gap:10px}
+  .job-when{padding-top:0}
+}
+
+/* ---------- metrics ---------- */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.metric{background:var(--paper);padding:24px 22px}
+.metric .n{font-family:var(--display);font-size:clamp(32px,5vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.metric .n span{color:var(--ruby)}
+.metric .l{font-family:var(--mono);font-size:12px;color:var(--slate);margin-top:10px;line-height:1.5}
+@media(max-width:720px){.metrics{grid-template-columns:1fr}}
+
+/* ---------- projects ---------- */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{
+  background:var(--paper-2);
+  border:1px solid var(--rule);
+  padding:24px 22px 22px;
+  display:flex;flex-direction:column;gap:12px;
+  transition:transform .18s,box-shadow .18s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -20px rgba(14,20,31,.5)}
+.card p{font-size:15.5px;color:#28313F;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;
+  background:var(--paper);border:1px solid var(--rule);padding:3px 9px;color:var(--slate);
+}
+.card a{font-family:var(--mono);font-size:12.5px;color:var(--ruby);text-decoration:none;letter-spacing:.03em}
+.card a:hover,.card a:focus-visible{text-decoration:underline}
+.wip{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;
+  color:var(--ruby);border:1px solid var(--ruby);padding:3px 9px;
+  align-self:flex-start;text-transform:uppercase;
+}
+.card-lead{border-left:3px solid var(--ruby);padding-left:26px;gap:14px}
+.card-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.solo{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;
+  color:var(--slate);border:1px solid var(--rule);padding:3px 9px;
+}
+.feat-block{border-left:2px solid var(--rule);padding-left:16px;margin:2px 0}
+.feat-block h4{
+  font-family:var(--mono);font-size:12px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ruby);font-weight:600;margin-bottom:7px;
+}
+.feat-p{font-size:15px;color:#28313F;flex:0!important}
+.stack-row{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.stack-col .k{
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--slate);display:block;margin-bottom:6px;
+}
+.note{
+  font-family:var(--mono);font-size:12px;color:var(--slate);
+  flex:0!important;border-top:1px solid var(--rule);padding-top:14px;margin-top:2px;
+}
+.card-sub{
+  font-family:var(--mono);font-size:13px;color:var(--slate);
+  flex:0!important;margin-top:-6px;
+}
+.feats{list-style:none;display:flex;flex-direction:column;gap:7px;margin:2px 0 4px}
+.feats li{position:relative;padding-left:18px;font-size:15px;color:#28313F}
+.feats li::before{
+  content:"";position:absolute;left:0;top:9px;
+  width:6px;height:1.5px;background:var(--ruby);
+}
+
+/* ---------- stack ---------- */
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px}
+.stack h4{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ruby);margin-bottom:12px;font-weight:600}
+.stack ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:15.5px;color:#28313F}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:28px}
+.contact-grid a{
+  display:block;text-decoration:none;border:1px solid var(--rule);
+  background:var(--paper-2);padding:20px 22px;transition:border-color .18s,transform .18s;
+}
+.contact-grid a:hover,.contact-grid a:focus-visible{border-color:var(--ruby);transform:translateY(-2px)}
+.contact-grid .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
+.contact-grid .v{font-family:var(--display);font-size:18px;font-weight:700;margin-top:6px;word-break:break-all}
+
+footer{padding:34px 0 46px;font-family:var(--mono);font-size:12px;color:var(--slate);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+:focus-visible{outline:2px solid var(--ruby);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .spec{opacity:1;transform:none}
+  .runner-foot{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">marco_avello<span class="dot">.</span>rb</div>
+    <div class="navlinks">
+      <a href="#experiencia">Experiencia</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#stack">Stack</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Full Stack Developer · Santiago, Chile</div>
+    <h1>Marco<br>Avello</h1>
+    <p class="lede">Construyo plataformas en <strong>Ruby on Rails</strong> —backend, APIs y frontend— y las dejo <strong>comprobadamente funcionando</strong>. Vengo de QA Automation: escribo el código y también las pruebas que lo sostienen.</p>
+
+    <div class="runner" id="runner" aria-label="Resumen de perfil">
+      <div class="runner-head"><b>perfil.spec.js</b> · Playwright</div>
+      <div id="specs"></div>
+      <div class="runner-foot" id="foot"><b>6 passed</b> <span style="color:#5B6878">(1.4s) — disponible para nuevos proyectos</span> <span class="cursor"></span></div>
+    </div>
+  </div>
+</header>
+
+<section id="experiencia">
+  <div class="wrap">
+    <div class="sec-label">01 — Trayectoria</div>
+    <h2>Experiencia</h2>
+
+    <div class="job">
+      <div class="job-when">Mayo 2024 —<br>Actualidad</div>
+      <div>
+        <h3>Desarrollador Full Stack / QA Automation</h3>
+        <div class="job-where">Relke · Remoto</div>
+        <ul>
+          <li>Desarrollo Full Stack en <b>Ruby on Rails</b> de una plataforma de venta online e inventario: backend, APIs REST y frontend.</li>
+          <li>Automaticé <b>más de 200 casos de prueba con Playwright</b>, bajando la regresión de 1-2 días a 3 horas.</li>
+          <li>Implementé <b>SonarQube desde cero</b> en el proyecto: análisis estático donde antes no existía ninguno.</li>
+          <li>Pruebas móviles con <b>Appium</b> sobre los flujos críticos de cada módulo.</li>
+          <li>Contenedores y entornos con <b>Docker</b>. Equipo de 4 bajo Agile/Scrum, 100% remoto.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-when">Oct 2023 —<br>Abr 2024</div>
+      <div>
+        <h3>Quality Assurance Automation</h3>
+        <div class="job-where">Amisoft · Jornada completa</div>
+        <ul>
+          <li>Pruebas manuales y automatizadas sobre múltiples módulos del sistema.</li>
+          <li>Gestión de casos de prueba e historias de usuario en <b>JIRA</b>.</li>
+          <li>Documentación técnica de procesos de testing y seguimiento de defectos hasta su resolución.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="metrics" style="margin-top:38px">
+      <div class="metric">
+        <div class="n">200<span>+</span></div>
+        <div class="l">casos automatizados<br>con Playwright</div>
+      </div>
+      <div class="metric">
+        <div class="n">3<span>h</span></div>
+        <div class="l">regresión completa<br>antes tomaba 1-2 días</div>
+      </div>
+      <div class="metric">
+        <div class="n">0<span>→1</span></div>
+        <div class="l">análisis estático<br>implementado desde cero</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <div class="sec-label">02 — Código propio</div>
+    <h2>Proyectos</h2>
+    <div class="projects">
+
+      <div class="card card-lead">
+        <div class="card-top">
+          <span class="wip">En producción · en desarrollo activo</span>
+          <span class="solo">Proyecto propio · end-to-end</span>
+        </div>
+        <h3>Cuadra</h3>
+        <p class="card-sub">SaaS multitenant para estudios contables chilenos</p>
+        <p>Reemplaza la planilla Excel con la que un estudio contable controla su cartera de clientes y el cumplimiento tributario mes a mes. Responde las tres preguntas del negocio: en qué estado tributario está cada empresa, qué obligaciones vencen y quién las tiene asignadas, y cuánto cuesta atender a cada cliente frente a lo que se le cobra.</p>
+
+        <div class="feat-block">
+          <h4>Calendario tributario automático</h4>
+          <p class="feat-p">El núcleo del producto. Al dar de alta una empresa, el sistema genera todas sus obligaciones del año —F29, F22, F50, DJ1887, DJ1879, libros, liquidaciones— derivándolas de su régimen tributario y de flags del negocio (si tiene empleados, honorarios o factura electrónica). Cada tarea nace con su checklist operativo. La generación es idempotente, garantizada por una constraint única a nivel de base de datos.</p>
+        </div>
+
+        <ul class="feats">
+          <li><b>Multitenancy</b> con aislamiento por estudio y cuatro roles jerárquicos, incluido un panel de super admin sobre los tenants</li>
+          <li><b>Tablero Kanban</b> con drag &amp; drop, subtareas y bitácora de auditoría por cambio</li>
+          <li><b>Dashboard con KPIs</b> y gráficos navegables con deep-link a las vistas filtradas</li>
+          <li><b>Rentabilidad por cliente</b>: ingreso, costo estimado y margen, con tarifas en UF convertidas a CLP</li>
+          <li><b>Validación de RUT</b> con módulo 11 y modelado del dominio tributario chileno (SII, regímenes, folios)</li>
+        </ul>
+
+        <div class="stack-row">
+          <div class="stack-col">
+            <span class="k">Backend</span>
+            <div class="tags"><span class="tag">Python 3.11</span><span class="tag">FastAPI</span><span class="tag">SQLAlchemy 2.0</span><span class="tag">PostgreSQL 15</span><span class="tag">JWT + bcrypt</span></div>
+          </div>
+          <div class="stack-col">
+            <span class="k">Frontend</span>
+            <div class="tags"><span class="tag">React 18</span><span class="tag">Vite</span><span class="tag">Tailwind</span><span class="tag">Zustand</span><span class="tag">Recharts</span><span class="tag">dnd-kit</span></div>
+          </div>
+          <div class="stack-col">
+            <span class="k">Infra</span>
+            <div class="tags"><span class="tag">Cloudflare R2</span><span class="tag">Render</span><span class="tag">Docker</span><span class="tag">CDN propio</span></div>
+          </div>
+        </div>
+
+        <p class="note">Repositorio privado. Disponible para revisión o demo guiada a solicitud.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-label">03 — Herramientas</div>
+    <h2>Stack</h2>
+    <div class="stack">
+      <div>
+        <h4>Lenguajes</h4>
+        <ul><li>Ruby</li><li>Python</li><li>JavaScript</li><li>CoffeeScript</li><li>HTML · CSS</li></ul>
+      </div>
+      <div>
+        <h4>Backend</h4>
+        <ul><li>Ruby on Rails</li><li>FastAPI · SQLAlchemy</li><li>APIs REST</li><li>PostgreSQL</li><li>Auth JWT</li></ul>
+      </div>
+      <div>
+        <h4>Frontend</h4>
+        <ul><li>React · Vite</li><li>Tailwind CSS</li><li>Zustand</li><li>JavaScript · HTML · CSS</li></ul>
+      </div>
+      <div>
+        <h4>Testing</h4>
+        <ul><li>Playwright</li><li>Appium</li><li>SonarQube</li><li>Casos de prueba</li></ul>
+      </div>
+      <div>
+        <h4>DevOps &amp; Gestión</h4>
+        <ul><li>Docker</li><li>Cloudflare R2</li><li>Render</li><li>Git</li><li>JIRA</li><li>Agile · Scrum</li></ul>
+      </div>
+      <div>
+        <h4>Formación</h4>
+        <ul><li>Ing. en Ciberseguridad — UNAB (2026–2028)</li><li>Analista Programador — Duoc UC</li><li>Scrum Foundation (SFPC™)</li></ul>
+      </div>
+      <div>
+        <h4>Idiomas</h4>
+        <ul><li>Español — nativo</li><li>Inglés — intermedio</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <div class="sec-label">04 — Hablemos</div>
+    <h2>Contacto</h2>
+    <p class="lede">Disponible para roles Full Stack, presencial en Santiago o remoto.</p>
+    <div class="contact-grid">
+      <a href="mailto:marcoignaciosolisavello@gmail.com">
+        <div class="k">Email</div>
+        <div class="v">marcoignaciosolisavello<br>@gmail.com</div>
+      </a>
+      <a href="https://github.com/marcoAvello" target="_blank" rel="noopener">
+        <div class="k">GitHub</div>
+        <div class="v">marcoAvello</div>
+      </a>
+      <a href="https://www.linkedin.com/in/marco-avello/" target="_blank" rel="noopener">
+        <div class="k">LinkedIn</div>
+        <div class="v">in/marco-avello</div>
+      </a>
+      <a href="tel:+56952422823">
+        <div class="k">Teléfono</div>
+        <div class="v">+56 9 5242 2823</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>Marco Avello — Santiago, Chile</span>
+    <span>2026</span>
+  </footer>
+</div>
+
+<script>
+const SPECS = [
+  ["desarrolla features end-to-end en Ruby on Rails", "312ms"],
+  ["construye y consume APIs REST", "148ms"],
+  ["automatiza pruebas con Playwright y Appium", "205ms"],
+  ["levanta entornos con Docker", "97ms"],
+  ["trabaja en equipo bajo Agile/Scrum, 100% remoto", "134ms"],
+  ["estudia Ciberseguridad para emprender en el rubro", "421ms"]
+];
+
+const box = document.getElementById('specs');
+const foot = document.getElementById('foot');
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+SPECS.forEach(([txt, ms]) => {
+  const row = document.createElement('div');
+  row.className = 'spec';
+  row.innerHTML = '<span class="tick">✓</span> <span class="what">' + txt + '</span> <span class="ms">(' + ms + ')</span>';
+  box.appendChild(row);
+});
+
+const rows = box.querySelectorAll('.spec');
+if (reduce) {
+  rows.forEach(r => r.classList.add('on'));
+  foot.classList.add('on');
+} else {
+  rows.forEach((r, i) => setTimeout(() => r.classList.add('on'), 380 + i * 230));
+  setTimeout(() => foot.classList.add('on'), 380 + rows.length * 230 + 250);
+}
+</script>
+
+</body>
+</html>
