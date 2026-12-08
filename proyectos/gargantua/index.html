@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gargantua — Marco Avello</title>
+<meta name="description" content="Agujero negro estilo Interstellar en WebGL2: geodesicas nulas de Schwarzschild integradas con RK4 en tiempo real.">
+<style>
+  :root{
+    --ink: #f2efe9;
+    --dim: rgba(242, 239, 233, .55);
+    --line: rgba(242, 239, 233, .16);
+    --body: rgba(242, 239, 233, .74);
+    --amber: #ffb066;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin: 0;
+    background: #000;
+    color: var(--ink);
+    font-family: "Inter", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- hero ---------- */
+
+  .hero{
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 560px;
+    overflow: hidden;
+  }
+
+  /* el agujero negro vive aqui */
+  #bh{
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  /* degradados que funden el render con el resto de la pagina */
+  .hero::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(120% 80% at 50% 50%, transparent 45%, rgba(0,0,0,.35) 100%),
+      linear-gradient(to bottom, rgba(0,0,0,.55) 0%, transparent 22%, transparent 72%, #000 100%);
+  }
+
+  .hero__content{
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    pointer-events: none;           /* el arrastre pasa al canvas */
+  }
+  .hero__content a{ pointer-events: auto; }
+
+  .topbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    font-size: .72rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .topbar strong{ color: var(--ink); font-weight: 500; letter-spacing: .22em; }
+  .topbar a{ text-decoration: none; }
+  .topbar a:hover strong{ color: var(--amber); }
+
+  /* el bloque de texto vive abajo para no tapar el agujero negro */
+  .hero__bottom{
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 4vh, 3rem);
+  }
+
+  .title{
+    max-width: min(34rem, 92vw);
+  }
+  .title h1{
+    margin: 0 0 1.1rem;
+    font-size: clamp(2.1rem, 5.2vw, 4.4rem);
+    line-height: 1.02;
+    font-weight: 200;
+    letter-spacing: -.03em;
+    text-wrap: balance;
+    text-shadow: 0 2px 40px rgba(0, 0, 0, .8);
+  }
+  .title h1 em{
+    font-style: normal;
+    color: var(--amber);
+  }
+  .title p{
+    margin: 0;
+    max-width: 46ch;
+    font-size: clamp(.95rem, 1.6vw, 1.1rem);
+    line-height: 1.65;
+    color: var(--dim);
+    text-shadow: 0 1px 24px rgba(0, 0, 0, .9);
+  }
+
+  .footbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    font-size: .72rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .footbar nav{ display: flex; gap: 1.75rem; flex-wrap: wrap; }
+  .footbar a{
+    color: var(--dim);
+    text-decoration: none;
+    padding-bottom: .25rem;
+    border-bottom: 1px solid transparent;
+    transition: color .25s, border-color .25s;
+  }
+  .footbar a:hover{ color: var(--ink); border-bottom-color: var(--amber); }
+
+  .hint{
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    opacity: .5;
+    font-size: .68rem;
+    letter-spacing: .14em;
+  }
+  .hint span{ width: 22px; height: 1px; background: currentColor; }
+
+  /* ---------- resto de la pagina (para ver el fundido) ---------- */
+
+  .below{
+    position: relative;
+    padding: clamp(4rem, 12vw, 9rem) clamp(1.5rem, 4vw, 3.5rem);
+  }
+
+  /* campo de estrellas: una textura de 512px que repite sin costura,
+     en dos escalas para dar profundidad. Se funde con el hero por arriba. */
+  .below::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      url("stars.png")   0px   0px / 640px  640px repeat,
+      url("stars.png") 190px 120px /  880px  880px repeat;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 100%);
+  }
+
+  .below__inner{
+    position: relative;
+    z-index: 1;
+    max-width: 62rem;
+    margin: 0 auto;
+  }
+
+  .below h2{
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 200;
+    letter-spacing: -.02em;
+    margin: 0 0 1.5rem;
+  }
+  .below p{ color: var(--body); line-height: 1.8; max-width: 60ch; margin: 0 0 1rem; }
+  .below code{
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: .92em;
+    color: var(--amber);
+    background: rgba(255, 176, 102, .10);
+    border: 1px solid rgba(255, 176, 102, .20);
+    border-radius: 3px;
+    padding: .1em .4em;
+    white-space: nowrap;
+  }
+
+  /* ---------- la ecuacion, como bloque y no enterrada en el parrafo ---------- */
+
+  .eq{
+    margin: 2.5rem 0 2.75rem;
+    padding: clamp(1.5rem, 4vw, 2.4rem) clamp(1rem, 4vw, 2.4rem);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: rgba(8, 7, 6, .62);
+    -webkit-backdrop-filter: blur(3px);
+            backdrop-filter: blur(3px);
+  }
+  .eq__body{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: .18em .55em;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: clamp(1.15rem, 3.6vw, 1.8rem);
+    line-height: 1.35;
+    letter-spacing: .01em;
+    color: var(--ink);
+  }
+  .eq__body > span{ white-space: nowrap; }
+  .eq__rel{ color: rgba(242, 239, 233, .45); }
+  .eq__num{ color: var(--amber); }
+  .eq sub, .eq sup{ font-size: .6em; }
+
+  .eq__key{
+    margin: 1.6rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .7rem 2.2rem;
+    font-size: .84rem;
+    line-height: 1.5;
+    color: rgba(242, 239, 233, .66);
+  }
+  .eq__key b{
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-weight: 500;
+    color: var(--amber);
+    margin-right: .5em;
+  }
+
+  .fallback{
+    position: absolute;
+    inset: 0;
+    display: none;
+    place-items: center;
+    text-align: center;
+    padding: 2rem;
+    color: var(--dim);
+    background:
+      radial-gradient(circle at 50% 50%, #1a0d05 0%, #000 60%);
+  }
+  [data-gargantua-error] .fallback{ display: grid; }
+
+  @media (max-width: 640px){
+    .hint{ display: none; }
+    .footbar nav{ gap: 1.25rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .hint{ display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div id="bh">
+    <div class="fallback">
+      <p>Tu navegador no soporta WebGL2.<br>Prueba con una version reciente de Chrome, Edge, Firefox o Safari.</p>
+    </div>
+  </div>
+
+  <div class="hero__content">
+    <div class="topbar">
+      <a href="../../"><strong>&larr; Marco Avello</strong></a>
+      <span>Proyecto &mdash; Gargantua</span>
+    </div>
+
+    <div class="hero__bottom">
+      <div class="title">
+        <h1>Gargantua: luz curvada en <em>tiempo real</em></h1>
+        <p>
+          Un agujero negro estilo Interstellar en WebGL2 puro, sin dependencias.
+          Lo que ves es una integracion de geodesicas nulas en la metrica de
+          Schwarzschild, calculada por cada pixel.
+        </p>
+      </div>
+
+      <div class="footbar">
+        <nav>
+          <a href="#trabajo">Como funciona</a>
+          <a href="https://github.com/marcoAvello/marcoAvello.github.io/tree/main/proyectos/gargantua">Codigo</a>
+          <a href="../../">Portafolio</a>
+        </nav>
+        <p class="hint"><span></span> Arrastra para orbitar &middot; rueda para acercar</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="below" id="trabajo">
+  <div class="below__inner">
+    <h2>Sobre este fondo</h2>
+    <p>
+      Cada pixel dispara un foton hacia atras en el tiempo y se integra su trayectoria con
+      Runge&ndash;Kutta de cuarto orden sobre la ecuacion de geodesicas nulas en la metrica
+      de Schwarzschild:
+    </p>
+
+    <figure class="eq">
+      <div class="eq__body">
+        <span>d<sup>2</sup>u / d&#966;<sup>2</sup></span>
+        <span class="eq__rel">=</span>
+        <span>&#8722;u</span>
+        <span class="eq__rel">+</span>
+        <span><span class="eq__num">1.5</span> &middot; r<sub>s</sub> &middot; u<sup>2</sup></span>
+      </div>
+      <figcaption class="eq__key">
+        <span><b>u</b> 1 / r</span>
+        <span><b>&#966;</b> angulo orbital del foton</span>
+        <span><b>r<sub>s</sub></b> radio de Schwarzschild</span>
+      </figcaption>
+    </figure>
+
+    <p>
+      Por eso la cara oculta del disco aparece arqueada por arriba y por abajo del horizonte:
+      la luz literalmente rodea el agujero antes de llegar a la camara.
+    </p>
+    <p>
+      El anillo delgado y brillante que abraza la sombra es el anillo de fotones, y sale gratis
+      del integrador: son rayos que dan una o mas vueltas completas y cruzan el disco varias veces.
+    </p>
+    <p>
+      Detalle fiel a la pelicula: el disco tiene brillo simetrico. En la realidad el lado que se
+      acerca deberia verse mucho mas brillante por efecto Doppler, pero se elimino a proposito
+      porque distraia en pantalla. Se activa con <code>doppler: 0.35</code>.
+    </p>
+  </div>
+</main>
+
+<script src="gargantua.js"></script>
+<script>
+  var bh = Gargantua.create(document.getElementById('bh'), {
+    distance:    26,
+    inclination: 0.12,
+    diskIn:       3.0,
+    diskOut:     13.0,
+    spin:         2.6,
+    doppler:      0.0,   // 0 = look de Interstellar (disco simetrico)
+    exposure:     1.05,
+    bloom:        0.85,
+    onError: function (e) {
+      document.getElementById('bh').setAttribute('data-gargantua-error', '1');
+      console.warn(e.message);
+    }
+  });
+</script>
+
+</body>
+</html>
